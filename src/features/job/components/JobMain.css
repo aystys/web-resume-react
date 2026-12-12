@@ -1,0 +1,89 @@
+.job-article {
+  width: 840px;
+  margin: 20px auto;
+  padding: 24px 32px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.job-title-wrap {
+  margin-bottom: 20px;
+}
+
+.job-title-input {
+  font-size: 30px;
+  font-weight: 600;
+  padding: 0;
+}
+
+.job-title-text {
+  font-size: 30px;
+  font-weight: 600;
+  margin: 0;
+  color: #303133;
+}
+
+.job-meta-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+  font-size: 14px;
+  color: rgb(100, 106, 115);
+}
+
+.meta-select {
+  width: 120px;
+}
+
+.divider,
+.divider-dash {
+  color: #c0c4cc;
+  user-select: none;
+}
+
+.section-label {
+  font-size: 21px;
+  font-weight: bold;
+  margin: 40px 0 8px;
+  color: #303133;
+  border-left: 4px solid #409eff;
+  padding-left: 10px;
+}
+
+.content-text {
+  min-height: 20px;
+  max-height: 800px;
+  font-size: 14px;
+  line-height: 28px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  font-family: 'PingFang SC';
+  color: rgb(100, 106, 115);
+}
+
+.textarea-field textarea {
+  border: 1px solid #dcdfe6;
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 14px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.job-page {
+  margin-top: 32px;
+  padding-top: 20px;
+  border-top: 1px solid #ebeef5;
+}
+
+.job-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+}

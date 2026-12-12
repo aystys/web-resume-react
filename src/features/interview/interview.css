@@ -1,0 +1,74 @@
+.interview-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 4px;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.interview-transcript {
+  padding: 8px 4px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.interview-transcript-empty {
+  text-align: center;
+  color: #999;
+  padding: 48px 0;
+}
+
+.interview-bubble {
+  display: flex;
+  margin: 10px 0;
+  gap: 8px;
+}
+
+.interview-bubble.left {
+  justify-content: flex-start;
+}
+
+.interview-bubble.right {
+  justify-content: flex-end;
+}
+
+.interview-bubble-role {
+  font-size: 12px;
+  color: #999;
+  align-self: flex-end;
+  white-space: nowrap;
+}
+
+.interview-bubble-text {
+  max-width: 68%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff;
+  border: 1px solid #e8e8e8;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.interview-bubble.right .interview-bubble-text {
+  background: #409eff;
+  color: #fff;
+}
+
+/* 候选正在说话时的实时字幕行（partial 未提交，视觉上弱化） */
+.interview-bubble.pending .interview-bubble-text {
+  background: #d9ecff;
+  color: #555;
+  opacity: 0.85;
+}
+
+.interview-controls {
+  margin-top: 16px;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}

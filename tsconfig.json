@@ -1,0 +1,10 @@
+{
+  "files": [],
+  "compilerOptions": {
+    "ignoreDeprecations": "6.0"   // 新增这一行
+  },
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ]
+}

@@ -1,0 +1,62 @@
+.dialog-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.role-select-container {
+  padding: 10px 0;
+}
+
+.role-tip {
+  text-align: center;
+  color: #909399;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.role-cards {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.role-card {
+  width: 160px;
+  padding: 20px 10px;
+  text-align: center;
+  cursor: pointer;
+  border: 2px solid #ebeef5;
+  border-radius: 8px;
+  transition: all 0.3s;
+  background: #fff;
+}
+
+.role-card:hover {
+  border-color: #409eff;
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.role-icon {
+  font-size: 48px;
+  margin-bottom: 10px;
+}
+
+.role-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #303133;
+  margin: 8px 0 4px;
+}
+
+.role-desc {
+  font-size: 13px;
+  color: #909399;
+}
+
+.role-back {
+  text-align: center;
+  margin-top: 20px;
+}

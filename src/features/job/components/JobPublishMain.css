@@ -1,0 +1,37 @@
+.job-publish-main {
+  padding: 16px;
+}
+
+.publish-info-bar {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+  margin-bottom: 16px;
+}
+
+.stat-radio-group {
+  display: flex;
+  gap: 0;
+}
+
+.stat-radio-group .count {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.create-btn {
+  font-size: 21px;
+  height: auto;
+  padding: 8px 24px;
+}
+
+.radio-btn {
+  height: 40px;
+  line-height: 40px;
+  padding: 0 20px;
+  font-size: 15px;
+}

@@ -1,0 +1,41 @@
+# 依赖目录
+node_modules/
+venv/
+.venv/
+__pycache__/
+.ruff_cache/
+models/
+
+# 构建产物
+.next/
+.nuxt/  
+dist/
+build/
+out/
+*.exe
+
+# 环境变量(必须忽略)
+.env
+.env.local
+.env.*.local
+
+# 日志与临时文件
+logs/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# 数据库文件
+*.sqlite
+*.db
+data/
+
+# 测试产物
+.pytest_cache/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+.workbuddy

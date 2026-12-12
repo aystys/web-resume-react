@@ -1,0 +1,1374 @@
+components:
+  schemas:
+    dto.CaptchaGetRsp:
+      properties:
+        captchaId:
+          type: string
+        height:
+          type: integer
+        image:
+          description: 主图 base64
+          type: string
+        mode:
+          description: click / slide / rotate
+          type: string
+        thumb:
+          description: 缩略图 base64
+          type: string
+        thumbHeight:
+          type: integer
+        thumbWidth:
+          type: integer
+        thumbY:
+          description: Slide 模式额外字段
+          type: number
+        title:
+          type: string
+        width:
+          type: integer
+      required:
+      - captchaId
+      - height
+      - image
+      - mode
+      - thumb
+      - thumbHeight
+      - thumbWidth
+      - title
+      - width
+      type: object
+    dto.CaptchaVerifyReq:
+      properties:
+        angle:
+          description: rotate模式：旋转角度
+          type: integer
+        captchaId:
+          type: string
+        dots:
+          description: click模式：点击坐标
+          items:
+            $ref: '#/components/schemas/dto.Dot'
+          type: array
+          uniqueItems: false
+        mode:
+          description: click / slide / rotate
+          type: string
+        x:
+          description: slide模式：横向偏移量
+          type: number
+        "y":
+          description: slide模式：纵向偏移量
+          type: number
+      required:
+      - captchaId
+      - mode
+      type: object
+    dto.CaptchaVerifyRsp:
+      properties:
+        pass:
+          type: boolean
+        token:
+          type: string
+      required:
+      - pass
+      type: object
+    dto.Dot:
+      properties:
+        x:
+          type: integer
+        "y":
+          type: integer
+      required:
+      - x
+      - "y"
+      type: object
+    dto.Errno:
+      enum:
+      - 0
+      - -1000
+      - -2000
+      - -3000
+      - -3001
+      - -3002
+      - -4000
+      - -5000
+      - -6000
+      type: integer
+      x-enum-varnames:
+      - Success
+      - ErrParam
+      - ErrSys
+      - ErrAuth
+      - ErrAuth_Refresh
+      - ErrAuth_ReLogin
+      - ErrPure
+      - ErrNoData
+      - ErrInvalidOperate
+    dto.InterviewGetReportRsp:
+      properties:
+        report:
+          type: string
+        session_id:
+          type: string
+      type: object
+    dto.InterviewStartReq:
+      properties:
+        job_id:
+          maxLength: 30
+          minLength: 2
+          type: string
+      required:
+      - job_id
+      type: object
+    dto.InterviewStartRsp:
+      properties:
+        interviewer_type:
+          type: string
+        is_reconnected:
+          type: boolean
+        session_id:
+          type: string
+      required:
+      - session_id
+      type: object
+    dto.JobApplyResume:
+      properties:
+        ResumeData:
+          type: string
+        username:
+          type: string
+      required:
+      - ResumeData
+      - username
+      type: object
+    dto.JobBaseData:
+      properties:
+        JobCity:
+          type: string
+        JobCreateTime:
+          type: string
+        JobDemand:
+          type: string
+        JobDescrib:
+          type: string
+        JobId:
+          type: string
+        JobPart1:
+          type: string
+        JobPart2:
+          type: string
+        JobTitle:
+          type: string
+      required:
+      - JobCity
+      - JobCreateTime
+      - JobDemand
+      - JobDescrib
+      - JobId
+      - JobPart1
+      - JobPart2
+      - JobTitle
+      type: object
+    dto.JobChangeReq:
+      properties:
+        Data:
+          $ref: '#/components/schemas/dto.JobCreateReq'
+        JobId:
+          maxLength: 7
+          minLength: 2
+          type: string
+      required:
+      - Data
+      - JobId
+      type: object
+    dto.JobChangeStatusReq:
+      properties:
+        JobId:
+          maxLength: 7
+          minLength: 2
+          type: string
+      required:
+      - JobId
+      type: object
+    dto.JobChangeStatusRsp:
+      properties:
+        IsStopped:
+          type: boolean
+      required:
+      - IsStopped
+      type: object
+    dto.JobCreateReq:
+      properties:
+        JobCity:
+          maxLength: 30
+          minLength: 2
+          type: string
+        JobDemand:
+          maxLength: 1024
+          minLength: 10
+          type: string
+        JobDescrib:
+          maxLength: 1024
+          minLength: 10
+          type: string
+        JobPart1:
+          maxLength: 30
+          minLength: 1
+          type: string
+        JobPart2:
+          maxLength: 30
+          minLength: 1
+          type: string
+        JobTitle:
+          maxLength: 100
+          minLength: 4
+          type: string
+      required:
+      - JobCity
+      - JobDemand
+      - JobDescrib
+      - JobPart1
+      - JobPart2
+      - JobTitle
+      type: object
+    dto.JobCreateSharedReq:
+      properties:
+        applyUsers:
+          items:
+            type: string
+          maxItems: 100
+          minItems: 1
+          type: array
+          uniqueItems: false
+        jobId:
+          maxLength: 7
+          minLength: 2
+          type: string
+      required:
+      - applyUsers
+      - jobId
+      type: object
+    dto.JobCreateSharedRsp:
+      properties:
+        sharedId:
+          maxLength: 7
+          minLength: 2
+          type: string
+      required:
+      - sharedId
+      type: object
+    dto.JobDeleteReq:
+      properties:
+        JobId:
+          maxLength: 7
+          minLength: 2
+          type: string
+      required:
+      - JobId
+      type: object
+    dto.JobGetApplyResumeListRsp:
+      properties:
+        ResumeList:
+          items:
+            $ref: '#/components/schemas/dto.JobApplyResume'
+          type: array
+          uniqueItems: false
+        TotalCount:
+          type: integer
+      required:
+      - ResumeList
+      - TotalCount
+      type: object
+    dto.JobGetApplyRsp:
+      properties:
+        JobBaseList:
+          items:
+            $ref: '#/components/schemas/dto.JobBaseData'
+          type: array
+          uniqueItems: false
+        TotalCount:
+          type: integer
+      required:
+      - JobBaseList
+      - TotalCount
+      type: object
+    dto.JobGetCreateInfoRsp:
+      properties:
+        TotalPublish:
+          type: integer
+        TotalStop:
+          type: integer
+      required:
+      - TotalPublish
+      - TotalStop
+      type: object
+    dto.JobGetFilterRsp:
+      properties:
+        JobCity:
+          items:
+            type: string
+          type: array
+          uniqueItems: false
+        JobPart:
+          items:
+            $ref: '#/components/schemas/dto.JobPartData'
+          type: array
+          uniqueItems: false
+      required:
+      - JobCity
+      - JobPart
+      type: object
+    dto.JobGetSharedResumeListRsp:
+      properties:
+        ResumeList:
+          items:
+            $ref: '#/components/schemas/dto.JobApplyResume'
+          type: array
+          uniqueItems: false
+      required:
+      - ResumeList
+      type: object
+    dto.JobInfo:
+      properties:
+        IsStopped:
+          type: boolean
+        TotalApply:
+          type: integer
+      required:
+      - IsStopped
+      - TotalApply
+      type: object
+    dto.JobMutiData:
+      properties:
+        JobBase:
+          $ref: '#/components/schemas/dto.JobBaseData'
+        JobInfo:
+          $ref: '#/components/schemas/dto.JobInfo'
+      required:
+      - JobBase
+      type: object
+    dto.JobOpenRsp:
+      properties:
+        JobBase:
+          $ref: '#/components/schemas/dto.JobBaseData'
+        JobInfo:
+          $ref: '#/components/schemas/dto.JobInfo'
+      required:
+      - JobBase
+      type: object
+    dto.JobPartData:
+      properties:
+        JobPart1:
+          maxLength: 30
+          minLength: 2
+          type: string
+        JobPart2:
+          items:
+            type: string
+          maxItems: 30
+          minItems: 2
+          type: array
+          uniqueItems: false
+      required:
+      - JobPart1
+      - JobPart2
+      type: object
+    dto.JobSearchReq:
+      properties:
+        JobCity:
+          items:
+            type: string
+          maxItems: 10
+          type: array
+          uniqueItems: false
+        JobPart:
+          items:
+            $ref: '#/components/schemas/dto.JobPartData'
+          maxItems: 9
+          type: array
+          uniqueItems: false
+        KeyWord:
+          maxLength: 60
+          type: string
+        PageNum:
+          maximum: 1000
+          minimum: 1
+          type: integer
+        PageSize:
+          maximum: 50
+          minimum: 1
+          type: integer
+        ReturnCount:
+          type: boolean
+        SearchOption:
+          maximum: 3
+          minimum: 0
+          type: integer
+      required:
+      - PageNum
+      - PageSize
+      type: object
+    dto.JobSearchRsp:
+      properties:
+        DataList:
+          items:
+            $ref: '#/components/schemas/dto.JobMutiData'
+          type: array
+          uniqueItems: false
+        TotalCount:
+          type: integer
+      required:
+      - DataList
+      type: object
+    dto.Response-any:
+      properties:
+        Code:
+          $ref: '#/components/schemas/dto.Errno'
+        Data: {}
+        Msg:
+          type: string
+      required:
+      - Code
+      - Data
+      - Msg
+      type: object
+    dto.ResumeApplyReq:
+      properties:
+        JobId:
+          maxLength: 30
+          minLength: 2
+          type: string
+      required:
+      - JobId
+      type: object
+    dto.ResumeChangeReq:
+      properties:
+        birthdate:
+          type: string
+        dstjob:
+          maxLength: 30
+          minLength: 1
+          type: string
+        education:
+          items:
+            $ref: '#/components/schemas/dto.ResumeEducation'
+          maxItems: 3
+          minItems: 1
+          type: array
+          uniqueItems: false
+        email:
+          maxLength: 30
+          minLength: 1
+          type: string
+        experience:
+          items:
+            $ref: '#/components/schemas/dto.ResumeExperience'
+          maxItems: 6
+          minItems: 1
+          type: array
+          uniqueItems: false
+        judge:
+          maxLength: 50
+          minLength: 1
+          type: string
+        live:
+          maxLength: 50
+          minLength: 1
+          type: string
+        name:
+          maxLength: 30
+          minLength: 1
+          type: string
+        project:
+          items:
+            $ref: '#/components/schemas/dto.ResumeProject'
+          maxItems: 7
+          minItems: 1
+          type: array
+          uniqueItems: false
+        skill:
+          items:
+            type: string
+          maxItems: 5
+          minItems: 1
+          type: array
+          uniqueItems: false
+        telephone:
+          maxLength: 20
+          minLength: 1
+          type: string
+      required:
+      - birthdate
+      - dstjob
+      - education
+      - email
+      - experience
+      - judge
+      - live
+      - name
+      - project
+      - skill
+      - telephone
+      type: object
+    dto.ResumeCreateReq:
+      properties:
+        birthdate:
+          type: string
+        dstjob:
+          maxLength: 30
+          minLength: 1
+          type: string
+        education:
+          items:
+            $ref: '#/components/schemas/dto.ResumeEducation'
+          maxItems: 3
+          minItems: 1
+          type: array
+          uniqueItems: false
+        email:
+          maxLength: 30
+          minLength: 1
+          type: string
+        experience:
+          items:
+            $ref: '#/components/schemas/dto.ResumeExperience'
+          maxItems: 6
+          minItems: 1
+          type: array
+          uniqueItems: false
+        judge:
+          maxLength: 50
+          minLength: 1
+          type: string
+        live:
+          maxLength: 50
+          minLength: 1
+          type: string
+        name:
+          maxLength: 30
+          minLength: 1
+          type: string
+        project:
+          items:
+            $ref: '#/components/schemas/dto.ResumeProject'
+          maxItems: 7
+          minItems: 1
+          type: array
+          uniqueItems: false
+        skill:
+          items:
+            type: string
+          maxItems: 5
+          minItems: 1
+          type: array
+          uniqueItems: false
+        telephone:
+          maxLength: 20
+          minLength: 1
+          type: string
+      required:
+      - birthdate
+      - dstjob
+      - education
+      - email
+      - experience
+      - judge
+      - live
+      - name
+      - project
+      - skill
+      - telephone
+      type: object
+    dto.ResumeCreateRsp:
+      properties:
+        resume_id:
+          maxLength: 100
+          type: string
+      required:
+      - resume_id
+      type: object
+    dto.ResumeEducation:
+      properties:
+        beginTime:
+          type: string
+        degree:
+          maxLength: 4
+          minLength: 2
+          type: string
+        endTime:
+          type: string
+        major:
+          maxLength: 15
+          minLength: 2
+          type: string
+        school:
+          maxLength: 15
+          minLength: 4
+          type: string
+      required:
+      - beginTime
+      - degree
+      - endTime
+      - major
+      - school
+      type: object
+    dto.ResumeExperience:
+      properties:
+        beginTime:
+          type: string
+        company:
+          maxLength: 30
+          minLength: 2
+          type: string
+        describe:
+          maxLength: 30
+          minLength: 3
+          type: string
+        endTime:
+          type: string
+      required:
+      - beginTime
+      - company
+      - describe
+      - endTime
+      type: object
+    dto.ResumeProject:
+      properties:
+        describe:
+          maxLength: 30
+          minLength: 1
+          type: string
+        name:
+          maxLength: 30
+          minLength: 1
+          type: string
+      required:
+      - describe
+      - name
+      type: object
+    dto.UserChangePWReq:
+      properties:
+        newpw:
+          maxLength: 30
+          minLength: 6
+          type: string
+        oldpw:
+          maxLength: 30
+          minLength: 6
+          type: string
+        token:
+          type: string
+      required:
+      - newpw
+      - oldpw
+      - token
+      type: object
+    dto.UserLoginReq:
+      properties:
+        password:
+          maxLength: 30
+          minLength: 6
+          type: string
+        token:
+          type: string
+        username:
+          maxLength: 30
+          minLength: 6
+          type: string
+      required:
+      - password
+      - token
+      - username
+      type: object
+    dto.UserLoginRsp:
+      properties:
+        AccessToken:
+          type: string
+        Role:
+          $ref: '#/components/schemas/dto.UserRole'
+      required:
+      - AccessToken
+      - Role
+      type: object
+    dto.UserRefreshAccessTokenRsp:
+      properties:
+        AccessToken:
+          type: string
+      required:
+      - AccessToken
+      type: object
+    dto.UserRegisterReq:
+      properties:
+        Role:
+          $ref: '#/components/schemas/dto.UserRole'
+        password:
+          maxLength: 30
+          minLength: 6
+          type: string
+        token:
+          type: string
+        username:
+          maxLength: 30
+          minLength: 6
+          type: string
+      required:
+      - Role
+      - password
+      - token
+      - username
+      type: object
+    dto.UserRole:
+      enum:
+      - 0
+      - 1
+      - 2
+      - 3
+      - 4
+      type: integer
+      x-enum-varnames:
+      - Invalid
+      - Admin
+      - PM
+      - HR
+      - Seeker
+  securitySchemes:
+    Token:
+      in: header
+      name: Authorization
+      type: apiKey
+externalDocs:
+  description: ""
+  url: ""
+info:
+  description: API documentation for your project
+  title: go_resume
+  version: "1.0"
+openapi: 3.1.0
+paths:
+  /captcha:
+    get:
+      description: Get接口
+      operationId: CaptchaGet
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.CaptchaGetRsp'
+          description: 成功
+      summary: Get
+      tags:
+      - Captcha
+  /captcha/verify:
+    post:
+      description: Verify接口
+      operationId: CaptchaVerify
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.CaptchaVerifyReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.CaptchaVerifyRsp'
+          description: 成功
+      summary: Verify
+      tags:
+      - Captcha
+  /interview/report:
+    get:
+      description: GetReport接口
+      operationId: InterviewGetReport
+      parameters:
+      - description: session_id
+        in: query
+        name: session_id
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.InterviewGetReportRsp'
+          description: 成功
+      summary: GetReport
+      tags:
+      - Interview
+  /interview/start:
+    post:
+      description: Start接口
+      operationId: InterviewStart
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.InterviewStartReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.InterviewStartRsp'
+          description: 成功
+      summary: Start
+      tags:
+      - Interview
+  /job/change:
+    post:
+      description: Change接口
+      operationId: JobChange
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.JobChangeReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.Response-any'
+          description: 成功
+      summary: Change
+      tags:
+      - Job
+  /job/change_status:
+    post:
+      description: ChangeStatus接口
+      operationId: JobChangeStatus
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.JobChangeStatusReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.JobChangeStatusRsp'
+          description: 成功
+      summary: ChangeStatus
+      tags:
+      - Job
+  /job/create:
+    post:
+      description: Create接口
+      operationId: JobCreate
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.JobCreateReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.Response-any'
+          description: 成功
+      summary: Create
+      tags:
+      - Job
+  /job/create_shared:
+    post:
+      description: CreateShared接口
+      operationId: JobCreateShared
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.JobCreateSharedReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.JobCreateSharedRsp'
+          description: 成功
+      summary: CreateShared
+      tags:
+      - Job
+  /job/delete:
+    post:
+      description: Delete接口
+      operationId: JobDelete
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.JobDeleteReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.Response-any'
+          description: 成功
+      summary: Delete
+      tags:
+      - Job
+  /job/get_apply:
+    get:
+      description: GetApply接口
+      operationId: JobGetApply
+      parameters:
+      - description: PageNum
+        in: query
+        name: PageNum
+        required: true
+        schema:
+          maximum: 1000
+          minimum: 1
+          type: integer
+      - description: PageSize
+        in: query
+        name: PageSize
+        required: true
+        schema:
+          maximum: 100
+          minimum: 1
+          type: integer
+      - description: ReturnCount
+        in: query
+        name: ReturnCount
+        schema:
+          type: boolean
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.JobGetApplyRsp'
+          description: 成功
+      summary: GetApply
+      tags:
+      - Job
+  /job/get_create_info:
+    get:
+      description: GetCreateInfo接口
+      operationId: JobGetCreateInfo
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.JobGetCreateInfoRsp'
+          description: 成功
+      summary: GetCreateInfo
+      tags:
+      - Job
+  /job/get_filter:
+    get:
+      description: GetFilter接口
+      operationId: JobGetFilter
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.JobGetFilterRsp'
+          description: 成功
+      summary: GetFilter
+      tags:
+      - Job
+  /job/get_resume:
+    get:
+      description: GetApplyResume接口
+      operationId: JobGetApplyResume
+      parameters:
+      - description: JobId
+        in: query
+        name: JobId
+        required: true
+        schema:
+          maxLength: 30
+          minLength: 2
+          type: string
+      - description: UserName
+        in: query
+        name: UserName
+        required: true
+        schema:
+          maxLength: 100
+          minLength: 2
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: 成功
+      summary: GetApplyResume
+      tags:
+      - Job
+  /job/get_resume_list:
+    get:
+      description: GetApplyResumeList接口
+      operationId: JobGetApplyResumeList
+      parameters:
+      - description: JobId
+        in: query
+        name: JobId
+        required: true
+        schema:
+          maxLength: 7
+          minLength: 2
+          type: string
+      - description: PageNum
+        in: query
+        name: PageNum
+        required: true
+        schema:
+          maximum: 1000
+          minimum: 1
+          type: integer
+      - description: PageSize
+        in: query
+        name: PageSize
+        required: true
+        schema:
+          maximum: 100
+          minimum: 1
+          type: integer
+      - description: ReturnCount
+        in: query
+        name: ReturnCount
+        schema:
+          type: boolean
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.JobGetApplyResumeListRsp'
+          description: 成功
+      summary: GetApplyResumeList
+      tags:
+      - Job
+  /job/get_shared_resume_list:
+    get:
+      description: GetSharedResumeList接口
+      operationId: JobGetSharedResumeList
+      parameters:
+      - description: jobId
+        in: query
+        name: jobId
+        required: true
+        schema:
+          maxLength: 7
+          minLength: 2
+          type: string
+      - description: sharedId
+        in: query
+        name: sharedId
+        required: true
+        schema:
+          maxLength: 7
+          minLength: 2
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.JobGetSharedResumeListRsp'
+          description: 成功
+      summary: GetSharedResumeList
+      tags:
+      - Job
+  /job/open:
+    get:
+      description: Open接口
+      operationId: JobOpen
+      parameters:
+      - description: JobId
+        in: query
+        name: JobId
+        required: true
+        schema:
+          maxLength: 7
+          minLength: 2
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.JobOpenRsp'
+          description: 成功
+      summary: Open
+      tags:
+      - Job
+  /job/search:
+    post:
+      description: Search接口
+      operationId: JobSearch
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.JobSearchReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.JobSearchRsp'
+          description: 成功
+      summary: Search
+      tags:
+      - Job
+  /resume/apply:
+    post:
+      description: Apply接口
+      operationId: ResumeApply
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.ResumeApplyReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.Response-any'
+          description: 成功
+      summary: Apply
+      tags:
+      - Resume
+  /resume/change:
+    post:
+      description: Change接口
+      operationId: ResumeChange
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.ResumeChangeReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.Response-any'
+          description: 成功
+      summary: Change
+      tags:
+      - Resume
+  /resume/create:
+    post:
+      description: Create接口
+      operationId: ResumeCreate
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.ResumeCreateReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.ResumeCreateRsp'
+          description: 成功
+      summary: Create
+      tags:
+      - Resume
+  /resume/get:
+    get:
+      description: Get接口
+      operationId: ResumeGet
+      parameters:
+      - description: resume_id
+        in: query
+        name: resume_id
+        schema:
+          maxLength: 100
+          type: string
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                type: string
+          description: 成功
+      summary: Get
+      tags:
+      - Resume
+  /user/changepw:
+    post:
+      description: ChangePW接口
+      operationId: UserChangePW
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.UserChangePWReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.Response-any'
+          description: 成功
+      summary: ChangePW
+      tags:
+      - User
+  /user/login:
+    post:
+      description: Login接口
+      operationId: UserLogin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.UserLoginReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.UserLoginRsp'
+          description: 成功
+      summary: Login
+      tags:
+      - User
+  /user/logout:
+    post:
+      description: Logout接口
+      operationId: UserLogout
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.Response-any'
+          description: 成功
+      summary: Logout
+      tags:
+      - User
+  /user/refresh:
+    post:
+      description: RefreshAccessToken接口
+      operationId: UserRefreshAccessToken
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.UserRefreshAccessTokenRsp'
+          description: 成功
+      summary: RefreshAccessToken
+      tags:
+      - User
+  /user/register:
+    post:
+      description: Register接口
+      operationId: UserRegister
+      requestBody:
+        content:
+          application/json:
+            schema:
+              oneOf:
+              - type: object
+              - $ref: '#/components/schemas/dto.UserRegisterReq'
+                description: 请求参数
+                summary: request
+        description: 请求参数
+        required: true
+      responses:
+        "200":
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/dto.Response-any'
+          description: 成功
+      summary: Register
+      tags:
+      - User

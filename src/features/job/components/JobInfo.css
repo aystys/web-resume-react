@@ -1,0 +1,14 @@
+.extra-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  margin-left: auto;
+  gap: 12px;
+}
+
+.extra-group .apply-count {
+  display: inline-block;
+  min-width: 3ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
